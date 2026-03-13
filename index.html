@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تك | Teck Platform - Business Management Dashboard</title>
+    
+    <!-- Bootstrap 5 RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- ApexCharts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>منصة<span>تك</span></h3>
+            <p>نظام إدارة الأعمال</p>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-item active" data-page="dashboard">
+                <i class="fas fa-chart-pie"></i>
+                <span>لوحة التحكم</span>
+            </div>
+            <div class="menu-item" data-page="customers">
+                <i class="fas fa-users"></i>
+                <span>العملاء</span>
+            </div>
+            <div class="menu-item" data-page="materials">
+                <i class="fas fa-boxes"></i>
+                <span>المواد</span>
+            </div>
+            <div class="menu-item" data-page="payments">
+                <i class="fas fa-credit-card"></i>
+                <span>المدفوعات</span>
+            </div>
+            <div class="menu-divider"></div>
+            <div class="menu-item" data-page="monthly-report">
+                <i class="fas fa-calendar-alt"></i>
+                <span>التقارير الشهرية</span>
+            </div>
+            <div class="menu-item" data-page="reports">
+                <i class="fas fa-chart-line"></i>
+                <span>التقارير المتقدمة</span>
+            </div>
+            <div class="menu-divider"></div>
+            <div class="menu-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+            </div>
+            <div class="menu-item" data-page="backup">
+                <i class="fas fa-database"></i>
+                <span>النسخ الاحتياطي</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Navbar -->
+        <div class="navbar-top">
+            <div class="mobile-menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <div class="navbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="بحث في العملاء...">
+            </div>
+            
+            <div class="navbar-actions">
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                
+                <div class="user-profile" id="userProfile">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" alt="User">
+                    <div class="user-info">
+                        <h6>أحمد محمد</h6>
+                        <p>مدير النظام</p>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Content Pages -->
+        <div id="pageContent">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page active">
+                <div class="row mb-4">
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-value" id="totalCustomers">0</div>
+                            <div class="stat-label">إجمالي العملاء</div>
+                            <div class="stat-change positive">+12% هذا الشهر</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-value" id="totalRevenue">0</div>
+                            <div class="stat-label">إجمالي الإيرادات</div>
+                            <div class="stat-change positive">+8% هذا الشهر</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="stat-value" id="totalPayments">0</div>
+                            <div class="stat-label">المدفوعات المستلمة</div>
+                            <div class="stat-change positive">+15% هذا الشهر</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon info">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-value" id="totalProfit">0</div>
+                            <div class="stat-label">صافي الأرباح</div>
+                            <div class="stat-change positive">+5% هذا الشهر</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-lg-8 mb-3">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h5>تحليل الإيرادات والأرباح</h5>
+                                <div class="chart-actions">
+                                    <select id="revenueChartPeriod">
+                                        <option value="6">آخر 6 أشهر</option>
+                                        <option value="12">آخر 12 شهر</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="revenueChart"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h5>توزيع العملاء</h5>
+                            </div>
+                            <div id="customersPieChart"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6 mb-3">
+                        <div class="table-wrapper">
+                            <div class="table-header">
+                                <h5>أحدث العملاء</h5>
+                                <button class="btn btn-outline-primary btn-sm" onclick="showAddCustomerModal()">
+                                    <i class="fas fa-plus"></i> إضافة عميل
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table-custom">
+                                    <thead>
+                                        <tr>
+                                            <th>العميل</th>
+                                            <th>الهاتف</th>
+                                            <th>المتبقي</th>
+                                            <th>الحالة</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentCustomersTable">
+                                        <tr>
+                                            <td colspan="5" class="text-center">لا يوجد عملاء</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-3">
+                        <div class="table-wrapper">
+                            <div class="table-header">
+                                <h5>آخر المواد المضافة</h5>
+                                <button class="btn btn-outline-primary btn-sm" onclick="showAddMaterialModal()">
+                                    <i class="fas fa-plus"></i> إضافة مادة
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table-custom">
+                                    <thead>
+                                        <tr>
+                                            <th>المادة</th>
+                                            <th>العميل</th>
+                                            <th>التكلفة</th>
+                                            <th>التاريخ</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentMaterialsTable">
+                                        <tr>
+                                            <td colspan="5" class="text-center">لا يوجد مواد</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Page -->
+            <div id="customers-page" class="page" style="display: none;">
+                <div class="table-wrapper">
+                    <div class="table-header">
+                        <h5>إدارة العملاء</h5>
+                        <div>
+                            <button class="btn btn-outline-primary btn-sm me-2" onclick="showAddCustomerModal()">
+                                <i class="fas fa-plus"></i> إضافة عميل
+                            </button>
+                            <select id="customerFilter" class="form-select-sm d-inline-block w-auto">
+                                <option value="all">جميع العملاء</option>
+                                <option value="active">نشط</option>
+                                <option value="paid">مدفوع بالكامل</option>
+                                <option value="remaining">عليه متبقي</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>العميل</th>
+                                    <th>الهاتف</th>
+                                    <th>المساحة</th>
+                                    <th>الإجمالي</th>
+                                    <th>المدفوع</th>
+                                    <th>المتبقي</th>
+                                    <th>تكلفة المواد</th>
+                                    <th>الربح</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTable">
+                                <tr>
+                                    <td colspan="10" class="text-center">لا يوجد عملاء</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Details Modal -->
+            <div class="modal fade" id="customerDetailsModal" tabindex="-1">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">تفاصيل العميل</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h6 class="border-bottom pb-2">معلومات العميل</h6>
+                                    <p><strong>الاسم:</strong> <span id="detailCustomerName"></span></p>
+                                    <p><strong>الهاتف:</strong> <span id="detailCustomerPhone"></span></p>
+                                    <p><strong>العنوان:</strong> <span id="detailCustomerAddress"></span></p>
+                                    <p><strong>المساحة:</strong> <span id="detailCustomerMeters"></span> م²</p>
+                                    <p><strong>تاريخ الإضافة:</strong> <span id="detailCustomerDate"></span></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="border-bottom pb-2">المعلومات المالية</h6>
+                                    <p><strong>الإجمالي المتفق عليه:</strong> <span id="detailAgreedTotal" class="text-primary"></span> ر.س</p>
+                                    <p><strong>المدفوع:</strong> <span id="detailPaidAmount" class="text-success"></span> ر.س</p>
+                                    <p><strong>المتبقي:</strong> <span id="detailRemaining" class="text-danger"></span> ر.س</p>
+                                    <p><strong>تكلفة المواد:</strong> <span id="detailMaterialsCost" class="text-warning"></span> ر.س</p>
+                                    <p><strong>صافي الربح:</strong> <span id="detailProfit" class="text-info"></span> ر.س</p>
+                                    <p><strong>الحالة:</strong> <span id="detailStatus" class="status-badge"></span></p>
+                                </div>
+                            </div>
+                            
+                            <ul class="nav nav-tabs mb-3" id="customerTabs">
+                                <li class="nav-item">
+                                    <a class="nav-link active" data-tab="materials">المواد</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-tab="payments">المدفوعات</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" data-tab="notes">الملاحظات</a>
+                                </li>
+                            </ul>
+                            
+                            <div id="customerMaterialsTab" class="tab-pane active">
+                                <div class="mb-3">
+                                    <button class="btn btn-primary btn-sm" onclick="showAddMaterialModalForCurrentCustomer()">
+                                        <i class="fas fa-plus"></i> إضافة مادة
+                                    </button>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table-custom">
+                                        <thead>
+                                            <tr>
+                                                <th>المادة</th>
+                                                <th>الكمية</th>
+                                                <th>سعر الوحدة</th>
+                                                <th>الإجمالي</th>
+                                                <th>التاريخ</th>
+                                                <th>المورد</th>
+                                                <th>الإجراءات</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="customerMaterialsTable">
+                                            <tr>
+                                                <td colspan="7" class="text-center">لا يوجد مواد</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div id="customerPaymentsTab" class="tab-pane" style="display: none;">
+                                <div class="mb-3">
+                                    <button class="btn btn-primary btn-sm" onclick="showAddPaymentModalForCurrentCustomer()">
+                                        <i class="fas fa-plus"></i> إضافة دفعة
+                                    </button>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table-custom">
+                                        <thead>
+                                            <tr>
+                                                <th>المبلغ</th>
+                                                <th>طريقة الدفع</th>
+                                                <th>التاريخ</th>
+                                                <th>ملاحظات</th>
+                                                <th>الإجراءات</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="customerPaymentsTable">
+                                            <tr>
+                                                <td colspan="5" class="text-center">لا يوجد مدفوعات</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div id="customerNotesTab" class="tab-pane" style="display: none;">
+                                <div class="mb-3">
+                                    <textarea class="form-control" id="customerNotes" rows="5" placeholder="أضف ملاحظات..."></textarea>
+                                    <button class="btn btn-primary btn-sm mt-2" onclick="saveCustomerNotes()">حفظ</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                            <button type="button" class="btn btn-primary" onclick="printCustomerDetails()">طباعة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Customer Modal -->
+            <div class="modal fade" id="addCustomerModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">إضافة عميل جديد</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="addCustomerForm">
+                                <div class="mb-3">
+                                    <label class="form-label">اسم العميل *</label>
+                                    <input type="text" class="form-control" id="customerName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">رقم الهاتف *</label>
+                                    <input type="tel" class="form-control" id="customerPhone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">العنوان</label>
+                                    <input type="text" class="form-control" id="customerAddress">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">عدد الأمتار</label>
+                                    <input type="number" class="form-control" id="customerMeters" onchange="calculateTotalPrice()">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">سعر المتر</label>
+                                    <input type="number" class="form-control" id="pricePerMeter" onchange="calculateTotalPrice()">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">الإجمالي المتفق عليه *</label>
+                                    <input type="number" class="form-control" id="agreedTotal" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">المبلغ المدفوع</label>
+                                    <input type="number" class="form-control" id="paidAmount" value="0">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">ملاحظات</label>
+                                    <textarea class="form-control" id="customerNotes" rows="3"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="button" class="btn btn-primary" onclick="saveCustomer()">حفظ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Material Modal -->
+            <div class="modal fade" id="addMaterialModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">إضافة مادة</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="addMaterialForm">
+                                <div class="mb-3">
+                                    <label class="form-label">العميل *</label>
+                                    <select class="form-control" id="materialCustomerId" required>
+                                        <option value="">اختر العميل</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">اسم المادة *</label>
+                                    <input type="text" class="form-control" id="materialName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">الكمية *</label>
+                                    <input type="number" class="form-control" id="materialQuantity" required onchange="calculateMaterialTotal()">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">الوحدة</label>
+                                    <select class="form-control" id="materialUnit">
+                                        <option value="قطعة">قطعة</option>
+                                        <option value="متر">متر</option>
+                                        <option value="كرتونة">كرتونة</option>
+                                        <option value="كيلو">كيلو</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">سعر الوحدة *</label>
+                                    <input type="number" class="form-control" id="materialUnitPrice" required onchange="calculateMaterialTotal()">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">الإجمالي</label>
+                                    <input type="number" class="form-control" id="materialTotalCost" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">اسم المورد</label>
+                                    <input type="text" class="form-control" id="materialSupplier">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">التاريخ</label>
+                                    <input type="date" class="form-control" id="materialDate">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">ملاحظات</label>
+                                    <textarea class="form-control" id="materialNotes" rows="2"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="button" class="btn btn-primary" onclick="saveMaterial()">حفظ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Payment Modal -->
+            <div class="modal fade" id="addPaymentModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">إضافة دفعة</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="addPaymentForm">
+                                <div class="mb-3">
+                                    <label class="form-label">العميل *</label>
+                                    <select class="form-control" id="paymentCustomerId" required>
+                                        <option value="">اختر العميل</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">المبلغ *</label>
+                                    <input type="number" class="form-control" id="paymentAmount" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">طريقة الدفع</label>
+                                    <select class="form-control" id="paymentMethod">
+                                        <option value="نقدي">نقدي</option>
+                                        <option value="تحويل بنكي">تحويل بنكي</option>
+                                        <option value="شيك">شيك</option>
+                                        <option value="بطاقة ائتمان">بطاقة ائتمان</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">التاريخ</label>
+                                    <input type="date" class="form-control" id="paymentDate">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">ملاحظات</label>
+                                    <textarea class="form-control" id="paymentNotes" rows="2"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="button" class="btn btn-primary" onclick="savePayment()">حفظ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Report Page -->
+            <div id="monthly-report-page" class="page" style="display: none;">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h5>التقرير الشهري</h5>
+                                <div class="chart-actions">
+                                    <select id="reportMonth" class="me-2">
+                                        <option value="1">يناير</option>
+                                        <option value="2">فبراير</option>
+                                        <option value="3">مارس</option>
+                                        <option value="4">أبريل</option>
+                                        <option value="5">مايو</option>
+                                        <option value="6">يونيو</option>
+                                        <option value="7">يوليو</option>
+                                        <option value="8">أغسطس</option>
+                                        <option value="9">سبتمبر</option>
+                                        <option value="10">أكتوبر</option>
+                                        <option value="11">نوفمبر</option>
+                                        <option value="12">ديسمبر</option>
+                                    </select>
+                                    <select id="reportYear">
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                    </select>
+                                    <button class="btn btn-primary btn-sm ms-2" onclick="generateMonthlyReport()">
+                                        <i class="fas fa-sync-alt"></i> تحديث
+                                    </button>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="printMonthlyReport()">
+                                        <i class="fas fa-print"></i> طباعة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="stat-value" id="monthlyContractRevenue">0</div>
+                            <div class="stat-label">إيرادات العقود</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-value" id="monthlyCashReceived">0</div>
+                            <div class="stat-label">المقبوضات النقدية</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-value" id="monthlyCosts">0</div>
+                            <div class="stat-label">تكاليف المواد</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon info">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-value" id="monthlyProfit">0</div>
+                            <div class="stat-label">صافي الربح</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <div class="table-header">
+                        <h5>العملاء في هذا الشهر</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>العميل</th>
+                                    <th>قيمة العقد</th>
+                                    <th>المدفوع</th>
+                                    <th>تكاليف المواد</th>
+                                    <th>الربح</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monthlyCustomersTable">
+                                <tr>
+                                    <td colspan="6" class="text-center">لا يوجد عملاء</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="reports-page" class="page" style="display: none;">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h5>التقارير المتقدمة</h5>
+                                <div class="chart-actions">
+                                    <select id="advancedReportType" onchange="generateAdvancedReport()">
+                                        <option value="topProfitable">أكثر العملاء ربحاً</option>
+                                        <option value="topRemaining">أعلى المتبقيات</option>
+                                        <option value="meters">إجمالي الأمتار المنفذة</option>
+                                        <option value="average">متوسط الربح لكل عميل</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <div class="table-responsive">
+                        <table class="table-custom" id="advancedReportTable">
+                            <thead>
+                                <tr>
+                                    <th>العميل</th>
+                                    <th>القيمة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="2" class="text-center">اختر نوع التقرير</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
